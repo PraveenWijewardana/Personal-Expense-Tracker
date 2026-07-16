@@ -21,8 +21,8 @@ public class ExpensesController {
     }
 
     @GetMapping("/get-all")
-    public ResponseDto getAllExpenses() {
-        return expenseService.getAllExpenses();
+    public ResponseDto getAllExpenses(@RequestParam(defaultValue = "0") int page){
+        return expenseService.getAllExpenses(page);
     }
 
     @GetMapping("/get-by-id")

@@ -9,10 +9,17 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,12 +44,15 @@ public class ExpenseServiceImpl implements ExpenseService {
     }
 
     @Override
-    public ResponseDto getAllExpenses() {
-        List<ExpenseEntity> expenseEntities = expenseRepository.findAll();
-        List<ExpenseDto> expenseDtos = expenseEntities.stream()
-                .map(expenseEntity -> modelMapper.map(expenseEntity, ExpenseDto.class))
+    public ResponseDto getAllExpenses(int page) {
+        Pageable pageable = PageRequest.of(page, 10, Sort.by("amount").descending());
+        Page<ExpenseEntity> expensePage = expenseRepository.findAll(pageable);
+
+        List<ExpenseDto> expenseDtos = expensePage.getContent().stream()
+                .map(e -> modelMapper.map(e, ExpenseDto.class))
                 .toList();
-        return new ResponseDto<>(expenseDtos.isEmpty() ? HttpStatus.NO_CONTENT : HttpStatus.OK, expenseDtos, expenseDtos.isEmpty() ? "No expenses found" : "Expenses retrieved successfully", LocalTime.now());
+
+        return new ResponseDto<>(HttpStatus.OK, expenseDtos, "Expenses retrieved successfully", LocalTime.now());
     }
 
     @Override

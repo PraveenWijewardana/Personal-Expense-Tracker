@@ -8,7 +8,7 @@ import java.util.UUID;
 public interface ExpenseService {
     ResponseDto addExpense(ExpenseDto expenseDto);
 
-    ResponseDto getAllExpenses();
+    ResponseDto getAllExpenses(int page);
 
     ResponseDto getExpenseById(UUID id);
 
