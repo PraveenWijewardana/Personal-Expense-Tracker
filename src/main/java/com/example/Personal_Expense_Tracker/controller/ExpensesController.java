@@ -1,11 +1,42 @@
 package com.example.Personal_Expense_Tracker.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.example.Personal_Expense_Tracker.dto.ExpenseDto;
+import com.example.Personal_Expense_Tracker.dto.ResponseDto;
+import com.example.Personal_Expense_Tracker.service.ExpenseService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/expenses")
+@RequiredArgsConstructor
 public class ExpensesController {
 
+    private final ExpenseService expenseService;
 
+    @PostMapping("/add")
+    public ResponseDto addExpense(@RequestBody ExpenseDto expenseDto) {
+        return expenseService.addExpense(expenseDto);
+    }
+
+    @GetMapping("/get-all")
+    public ResponseDto getAllExpenses() {
+        return expenseService.getAllExpenses();
+    }
+
+    @GetMapping("/get-by-id")
+    public ResponseDto getExpenseById(@RequestParam UUID id) {
+        return expenseService.getExpenseById(id);
+    }
+
+    @DeleteMapping("/delete-by-id")
+    public ResponseDto deleteExpense(@RequestParam UUID id) {
+        return expenseService.deleteExpense(id);
+    }
+
+    @PutMapping("update-by-id")
+    public ResponseDto updateExpense(@RequestBody ExpenseDto expenseDto) {
+        return expenseService.updateExpense(expenseDto);
+    }
 }

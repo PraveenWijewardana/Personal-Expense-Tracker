@@ -1,5 +1,6 @@
 package com.example.Personal_Expense_Tracker.dto;
 
+import com.example.Personal_Expense_Tracker.util.ExpenseCategory;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -8,12 +9,13 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class ExpenseDto {
-    private Long id;
+    private UUID id;
 
     @NotBlank(message = "Description is required")
     private String description;
@@ -25,9 +27,6 @@ public class ExpenseDto {
     @NotNull(message = "Date is required")
     private LocalDate date;
 
-    @NotBlank(message = "Category is required")
-    private String category;
-
-    @NotNull(message = "User ID is required")
-    private Long userId;
+    @NotNull(message = "Category is required")
+    private ExpenseCategory category;
 }
