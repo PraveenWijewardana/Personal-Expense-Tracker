@@ -2,6 +2,13 @@
 
 Simple Spring Boot API to manage personal expenses.
 
+## Front end Reposirory Url
+https://github.com/PraveenWijewardana/Personal-Expense-Tracker-web
+
+## Preview
+<img width="1166" height="445" alt="Screenshot 2026-07-16 at 3 58 30 PM" src="https://github.com/user-attachments/assets/b70d192c-10a2-45c4-91e7-29bc598db180" />
+
+
 ## Tech Stack
 - Java 26
 - Spring Boot (Web MVC, Data JPA, Validation)
