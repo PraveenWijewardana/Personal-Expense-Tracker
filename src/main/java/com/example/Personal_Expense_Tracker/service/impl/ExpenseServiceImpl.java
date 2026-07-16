@@ -1,0 +1,74 @@
+package com.example.Personal_Expense_Tracker.service.impl;
+
+import com.example.Personal_Expense_Tracker.dto.ExpenseDto;
+import com.example.Personal_Expense_Tracker.dto.ResponseDto;
+import com.example.Personal_Expense_Tracker.entity.ExpenseEntity;
+import com.example.Personal_Expense_Tracker.repository.ExpenseRepository;
+import com.example.Personal_Expense_Tracker.service.ExpenseService;
+import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalTime;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class ExpenseServiceImpl implements ExpenseService {
+
+    private final ModelMapper modelMapper;
+    private  final ExpenseRepository expenseRepository;
+
+    @Override
+    public ResponseDto addExpense(ExpenseDto expenseDto) {
+        ExpenseEntity expenseEntity = modelMapper.map(expenseDto, ExpenseEntity.class);
+        expenseEntity.setId(null);
+        ExpenseEntity saved = expenseRepository.save(expenseEntity);
+        return new ResponseDto<>(HttpStatus.CREATED, modelMapper.map(saved, ExpenseDto.class),"expense added success", LocalTime.now());
+    }
+
+    @Override
+    public ResponseDto getAllExpenses() {
+        List<ExpenseEntity> expenseEntities = expenseRepository.findAll();
+        List<ExpenseDto> expenseDtos = expenseEntities.stream()
+                .map(expenseEntity -> modelMapper.map(expenseEntity, ExpenseDto.class))
+                .toList();
+        return new ResponseDto<>(expenseDtos.isEmpty() ? HttpStatus.NO_CONTENT : HttpStatus.OK, expenseDtos, expenseDtos.isEmpty() ? "No expenses found" : "Expenses retrieved successfully", LocalTime.now());
+    }
+
+    @Override
+    public ResponseDto getExpenseById(UUID id) {
+        ExpenseEntity expenseEntity = expenseRepository.findById(id).orElse(null);
+        return new ResponseDto<>(expenseEntity == null ? HttpStatus.NO_CONTENT : HttpStatus.OK, modelMapper.map(expenseEntity, ExpenseDto.class), expenseEntity == null ? "Expense not found" : "Expense retrieved successfully", LocalTime.now());
+    }
+
+    @Override
+    public ResponseDto deleteExpense(UUID id) {
+        Integer count =0;
+        expenseRepository.deleteById(id);
+        return new ResponseDto<>(count == 0 ? HttpStatus.NO_CONTENT : HttpStatus.OK, null, count == 0 ? "Expense not found" : "Expense deleted successfully", LocalTime.now());
+    }
+
+    @Override
+    public ResponseDto updateExpense(ExpenseDto expenseDto) {
+        if (expenseDto.getId() == null) {
+            return new ResponseDto<>(HttpStatus.BAD_REQUEST, null, "Expense id is required", LocalTime.now());
+        }
+
+        ExpenseEntity existing = expenseRepository.findById(expenseDto.getId()).orElse(null);
+        if (existing == null) {
+            return new ResponseDto<>(HttpStatus.NOT_FOUND, null, "Expense not found", LocalTime.now());
+        }
+
+        existing.setDescription(expenseDto.getDescription());
+        existing.setAmount(expenseDto.getAmount());
+        existing.setDate(expenseDto.getDate());
+        existing.setCategory(expenseDto.getCategory());
+
+        ExpenseEntity saved = expenseRepository.save(existing);
+        return new ResponseDto<>(HttpStatus.OK, modelMapper.map(saved, ExpenseDto.class),
+                "Expense updated successfully", LocalTime.now());
+    }
+}
