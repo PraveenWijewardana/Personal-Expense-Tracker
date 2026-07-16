@@ -30,6 +30,11 @@ public class ExpensesController {
         return expenseService.getExpenseById(id);
     }
 
+    @GetMapping("/get-by-name")
+    public ResponseDto getExpenseByName(@RequestParam String name) {
+        return expenseService.getExpenseByName(name);
+    }
+
     @DeleteMapping("/delete-by-id")
     public ResponseDto deleteExpense(@RequestParam UUID id) {
         return expenseService.deleteExpense(id);

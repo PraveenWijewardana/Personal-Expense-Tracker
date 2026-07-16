@@ -27,6 +27,7 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -111,6 +112,18 @@ public class ExpenseServiceImpl implements ExpenseService {
                         java.util.stream.Collectors.summingDouble(ExpenseEntity::getAmount)
                 ));
         return new ResponseDto<>(HttpStatus.OK, totalExpenseByCategory, "Total expense by category calculated successfully", LocalTime.now());
+    }
+
+    @Override
+    public ResponseDto getExpenseByName(String name) {
+        List<ExpenseEntity> expenseEntities = expenseRepository.findBydescription(name);
+        if (expenseEntities.isEmpty()) {
+            return new ResponseDto<>(HttpStatus.NO_CONTENT, null, "Expense not found", LocalTime.now());
+        }
+        List<ExpenseDto> expenseDtos = expenseEntities.stream()
+                .map(expense -> modelMapper.map(expense, ExpenseDto.class))
+                .collect(Collectors.toList());
+        return new ResponseDto<>(HttpStatus.OK, expenseDtos, "Expense retrieved successfully", LocalTime.now());
     }
 
 }

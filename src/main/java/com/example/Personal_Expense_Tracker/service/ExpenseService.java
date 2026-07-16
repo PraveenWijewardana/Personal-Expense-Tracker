@@ -21,4 +21,6 @@ public interface ExpenseService {
     ResponseDto getTotalExpense();
 
     ResponseDto getTotalExpenseByCategory();
+
+    ResponseDto getExpenseByName(String name);
 }
