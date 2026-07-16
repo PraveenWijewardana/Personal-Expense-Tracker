@@ -15,4 +15,10 @@ public interface ExpenseService {
     ResponseDto deleteExpense(UUID id);
 
     ResponseDto updateExpense(ExpenseDto expenseDto);
+
+    ResponseDto exportExpensesToCsv();
+
+    ResponseDto getTotalExpense();
+
+    ResponseDto getTotalExpenseByCategory();
 }

@@ -35,6 +35,21 @@ public class ExpensesController {
         return expenseService.deleteExpense(id);
     }
 
+    @GetMapping("/export/csv")
+    public ResponseDto exportExpensesToCsv() {
+        return expenseService.exportExpensesToCsv();
+    }
+
+    @GetMapping("/total-expense")
+    public ResponseDto getTotalExpense() {
+        return expenseService.getTotalExpense();
+    }
+
+    @GetMapping("/total-expense-by-category")
+    public ResponseDto getTotalExpenseByCategory() {
+        return expenseService.getTotalExpenseByCategory();
+    }
+
     @PutMapping("update-by-id")
     public ResponseDto updateExpense(@RequestBody ExpenseDto expenseDto) {
         return expenseService.updateExpense(expenseDto);

@@ -7,11 +7,18 @@ import com.example.Personal_Expense_Tracker.repository.ExpenseRepository;
 import com.example.Personal_Expense_Tracker.service.ExpenseService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
@@ -71,4 +78,29 @@ public class ExpenseServiceImpl implements ExpenseService {
         return new ResponseDto<>(HttpStatus.OK, modelMapper.map(saved, ExpenseDto.class),
                 "Expense updated successfully", LocalTime.now());
     }
+
+    @Override
+    public ResponseDto exportExpensesToCsv() {
+        return null;
+    }
+
+    @Override
+    public ResponseDto getTotalExpense() {
+        List<ExpenseEntity> list = expenseRepository.findAll();
+        Double totalExpense = list.stream().mapToDouble(ExpenseEntity::getAmount).sum();
+        return new ResponseDto<>(HttpStatus.OK, totalExpense, "Total expense calculated successfully", LocalTime.now());
+    }
+
+
+    @Override
+    public ResponseDto getTotalExpenseByCategory() {
+        List<ExpenseEntity> list = expenseRepository.findAll();
+        Map<String, Double> totalExpenseByCategory = list.stream()
+                .collect(java.util.stream.Collectors.groupingBy(
+                        expense -> expense.getCategory().name(),
+                        java.util.stream.Collectors.summingDouble(ExpenseEntity::getAmount)
+                ));
+        return new ResponseDto<>(HttpStatus.OK, totalExpenseByCategory, "Total expense by category calculated successfully", LocalTime.now());
+    }
+
 }
