@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -18,6 +19,7 @@ public class ExpenseDto {
     private UUID id;
 
     @NotBlank(message = "Description is required")
+    @Positive(message = "Amount must be greater than zero")
     private String description;
 
     @NotNull(message = "Amount is required")
